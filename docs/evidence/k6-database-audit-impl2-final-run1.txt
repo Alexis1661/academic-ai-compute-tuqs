@@ -1,0 +1,4 @@
+-- physical rows in user_quotas after k6 run 1
+date=2026-12-06 rows=2000 used=[102000..102000] limit=[120000..120000]
+date=2026-12-07 rows=2000 used=[0..0] limit=[120000..120000]
+ledger rows: 0
