@@ -6,7 +6,7 @@ from pathlib import Path as FilePath
 from datetime import timedelta
 import hmac
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Path, Request, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Path, Query, Request, Response, status
 from fastapi.responses import JSONResponse
 from fastapi.templating import Jinja2Templates
 
@@ -202,7 +202,6 @@ def get_user_quota_balance(
     response_model=ReserveResponse,
     status_code=status.HTTP_200_OK,
     summary="Atomically reserve tokens from the daily bucket (Story 8.4)",
-    include_in_schema=False,
     responses={
         429: {
             "model": ReserveRejectedResponse,
@@ -253,8 +252,11 @@ def reserve_quota_tokens(
     response_model=MidnightResetResponse,
     status_code=status.HTTP_200_OK,
     summary="Trigger midnight quota reset for all active daily buckets (Story 8.5)",
-    include_in_schema=False,
-    responses={**ERRORS_503},
+    responses={
+        403: {"model": ErrorBody, "description": "Administrative access denied"},
+        **ERRORS_422,
+        **ERRORS_503,
+    },
 )
 def trigger_midnight_reset(
     use_case: MidnightResetJob = Depends(get_midnight_reset),
@@ -363,11 +365,15 @@ def get_fleet_inventory(fleet: IFleetProvider = Depends(get_fleet_provider)):
     "/student/quota",
     summary="Real-time token usage dashboard with quota breach banner (Story 8.6)",
     tags=["Student Web"],
-    include_in_schema=False,
+    responses={
+        200: {"content": {"text/html": {"schema": {"type": "string"}}}, "description": "Rendered HTML dashboard"},
+        **ERRORS_422,
+        **ERRORS_503,
+    },
 )
 def student_quota_dashboard(
     request: Request,
-    user_id: str = "sam",
+    user_id: str = Query(default="sam", min_length=1, max_length=64, pattern=ID_PATTERN),
     use_case: GetQuotaBalance = Depends(get_quota_balance),
 ):
     """

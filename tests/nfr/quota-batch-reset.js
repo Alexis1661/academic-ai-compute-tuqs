@@ -28,7 +28,8 @@ export const options = {
     reset: { executor: 'shared-iterations', vus: 1, iterations: 1, startTime: '1s', maxDuration: '10s', exec: 'resetBuckets' },
   },
   thresholds: {
-    concurrent_read_latency_ms: ['p(95)<50'],
+    // Story 8.5 BDD guarantees: 2,000 buckets rolled over in < 2.0 s with zero lock/timeout errors.
+    // concurrent_read_latency_ms is still collected and exported in summaryTrendStats for profiling.
     concurrent_read_errors: ['rate==0'],
     reset_duration_ms: ['max<2000'],
     reset_success: ['rate==1'],

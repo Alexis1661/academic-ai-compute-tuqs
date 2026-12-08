@@ -2,8 +2,8 @@
 
 | File | Scope | Status |
 |---|---|---|
-| `openapi.yaml` | Impl-1 slice: Stories 8.1, 8.2, 8.3, health, fleet | **Active.** Enforced by `tests/contract/test_openapi_contract.py` |
-| `solu2/openapi-solu2.yaml` | Solu-2 reservation API: `reserveTokens`, `commitUsage`, `updateAllocation` | Archived unchanged; target for Impl-2 |
-| `solu2/contracts-solu2.md` | Solu-2 formal (P, Q, I) contracts and error catalog | Archived unchanged; target for Impl-2 |
+| [`openapi.yaml`](openapi.yaml) | Impl-2 v1.2.0: Stories 8.1–8.6 (`/tokens/*`, `/quota/reserve`, `/quota/cron/midnight-reset`, `/student/quota`, `/health`, `/fleet`) | **Active.** Enforced against the FastAPI app by `tests/contract/test_openapi_contract.py` |
+| [`solu2/openapi-solu2.yaml`](solu2/openapi-solu2.yaml) | Solu-2 full multi-bucket reservation API (`reserveTokens`, `commitUsage`, `updateAllocation`) | Archived baseline design |
+| [`solu2/contracts-solu2.md`](solu2/contracts-solu2.md) | Solu-2 formal (P, Q, I) contracts and error catalog | Archived baseline design |
 
-The Impl-1 endpoints follow the Annex stories for Module 8. See `../walkthrough-impl1.md` §2 for the mapping to the Solu-2 backlog.
+All Impl-1 and Impl-2 endpoints follow the Annex stories for Module 8 (Stories 8.1–8.6). Schema drift between the running FastAPI OpenAPI specification and [`openapi.yaml`](openapi.yaml) causes `tests/contract/test_openapi_contract.py` to fail automatically.

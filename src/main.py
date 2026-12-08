@@ -1,7 +1,15 @@
 import logging
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+
+# Allow running `python src/main.py` directly without installing the package first
+if __package__ in (None, ""):
+    _PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+    if _PROJECT_ROOT not in sys.path:
+        sys.path.insert(0, _PROJECT_ROOT)
 
 from src.adapters.inbound.errors import register_exception_handlers
 from src.adapters.inbound.router import router, web_router

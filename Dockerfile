@@ -6,8 +6,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Install runtime dependencies first (layer cached until pyproject.toml changes)
+# Copy package manifest and source code before installing so `src` is packaged cleanly
 COPY pyproject.toml README.md ./
+COPY src ./src
 RUN pip install --no-cache-dir .
 
 COPY . .
