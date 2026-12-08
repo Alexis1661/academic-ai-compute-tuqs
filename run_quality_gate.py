@@ -2,7 +2,7 @@
 Single-command local Quality Gate runner for TUQS (Module 8 - Impl-2).
 Executes:
   1. Ruff static lint check
-  2. Pytest suite (unit, integration, OpenAPI contract, branch coverage)
+  2. Pytest suite (unit, integration, OpenAPI contract, branch coverage >= 90%, same as CI)
   3. Optional Playwright E2E suite (--e2e) with forensic trace capture
 """
 import argparse
@@ -42,6 +42,7 @@ def main() -> int:
             "--cov=src",
             "--cov-branch",
             "--cov-report=term-missing",
+            "--cov-fail-under=90",
         ],
         ROOT,
     )
