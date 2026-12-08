@@ -1,13 +1,13 @@
 openapi: 3.1.0
 info:
-  title: Token Usage and Quota Service (TUQS) API - Impl-1 slice
+  title: Token Usage and Quota Service (TUQS) API - Impl-2
   version: 1.2.0
   description: >
-    Module 8 of the Academic AI Compute Management Platform. This is the authoritative
-    contract for the Impl-1 slice (Annex stories 8.1, 8.2, 8.3 plus scaffold probes).
-    It is enforced by tests/contract/test_openapi_contract.py against the running app.
-    The Solu-2 reservation contract (reserveTokens / commitUsage / sweeper) is kept,
-    unchanged, in docs/contracts/solu2/ and is scheduled for Impl-2.
+    Module 8 of the Academic AI Compute Management Platform. Authoritative contract
+    for Stories 8.1 through 8.6 plus scaffold probes, enforced by
+    tests/contract/test_openapi_contract.py against the running app.
+    The Solu-2 reservation contract (reserveTokens / commitUsage / sweeper) is archived
+    unchanged in docs/contracts/solu2/.
 servers:
   - url: http://localhost:8000
 
@@ -157,6 +157,119 @@ paths:
                 $ref: '#/components/schemas/QuotaBalanceResponse'
         '422':
           description: Invalid path parameter (ERR_VALIDATION)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '503':
+          description: Quota store unavailable (ERR_STORAGE_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+
+  /api/v1/quota/reserve:
+    post:
+      summary: Atomically reserve tokens from the daily bucket (Story 8.4)
+      description: >
+        Invariant AD-19: atomically reserve tokens via conditional UPDATE
+        (tokens_used + requested_tokens <= token_limit). Returns 200 on approval
+        or 429 Quota Exceeded on rejection; zero overdrafts guaranteed.
+      operationId: reserveQuotaTokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReserveRequest'
+      responses:
+        '200':
+          description: Tokens successfully reserved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReserveResponse'
+        '422':
+          description: Request payload failed validation (ERR_VALIDATION)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '429':
+          description: Quota Exceeded (insufficient balance)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReserveRejectedResponse'
+        '503':
+          description: Quota store unavailable (ERR_STORAGE_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+
+  /api/v1/quota/cron/midnight-reset:
+    post:
+      summary: Trigger midnight quota rollover for active daily buckets (Story 8.5)
+      description: >
+        Creates current UTC period buckets at zero usage while preserving prior-period
+        counters and ledger history. Requires configured X-Admin-Token header.
+      operationId: triggerMidnightReset
+      parameters:
+        - name: x-admin-token
+          in: header
+          required: false
+          schema:
+            type: [string, 'null']
+      responses:
+        '200':
+          description: Midnight rollover completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MidnightResetResponse'
+        '403':
+          description: Administrative access denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '422':
+          description: Validation error (ERR_VALIDATION)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+        '503':
+          description: Quota store unavailable (ERR_STORAGE_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorBody'
+
+  /student/quota:
+    get:
+      summary: Real-time token usage dashboard with quota breach banner (Story 8.6)
+      operationId: studentQuotaDashboard
+      parameters:
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            type: string
+            default: sam
+            minLength: 1
+            maxLength: 64
+            pattern: '^\S+$'
+      responses:
+        '200':
+          description: Rendered HTML dashboard
+          content:
+            text/html:
+              schema:
+                type: string
+        '422':
+          description: Invalid query parameter (ERR_VALIDATION)
           content:
             application/json:
               schema:
@@ -445,3 +558,59 @@ components:
           format: date-time
         details:
           type: [object, 'null']
+
+    ReserveRequest:
+      type: object
+      required: [user_id, requested_tokens]
+      properties:
+        user_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: '^\S+$'
+        requested_tokens:
+          type: integer
+          exclusiveMinimum: 0
+
+    ReserveResponse:
+      type: object
+      required: [user_id, reserved_tokens, remaining_tokens, tokens_used, token_limit, date]
+      properties:
+        user_id:
+          type: string
+        reserved_tokens:
+          type: integer
+        remaining_tokens:
+          type: integer
+        tokens_used:
+          type: integer
+        token_limit:
+          type: integer
+        date:
+          type: string
+
+    ReserveRejectedResponse:
+      type: object
+      required: [remaining_tokens, requested_tokens]
+      properties:
+        remaining_tokens:
+          type: integer
+        requested_tokens:
+          type: integer
+        error_code:
+          type: string
+          default: ERR_QUOTA_EXCEEDED
+        message:
+          type: string
+          default: 'Daily Quota Exceeded: insufficient balance for this reservation'
+
+    MidnightResetResponse:
+      type: object
+      required: [buckets_reset, period, message]
+      properties:
+        buckets_reset:
+          type: integer
+        period:
+          type: string
+        message:
+          type: string

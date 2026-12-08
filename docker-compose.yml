@@ -14,6 +14,8 @@ services:
       # Absolute path inside the mounted volume so data survives container recreation
       - DATABASE_URL=sqlite:////app/data/tuqs.db
       - AUTO_MIGRATE=true
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-dev-local-admin-token}
+      - ENABLE_TEST_SEED=${ENABLE_TEST_SEED:-false}
       - DEFAULT_DAILY_TOKEN_LIMIT=100000
       - SOFT_WARNING_THRESHOLD=0.80
       - FLEET_FIXTURE_PATH=tests/fixtures/fleet_nodes.json

@@ -1,33 +1,189 @@
+# Impl-2 final quality gate run (clean virtual environment)
+# Generated: 2026-12-08T00:06:48Z | Python 3.12.6 | ruff 0.11.13 | Windows 11
+$ python run_quality_gate.py --e2e
+All checks passed!
 ============================= test session starts =============================
-platform win32 -- Python 3.12.6, pytest-9.0.3, pluggy-1.6.0
-rootdir: C:\Users\alexd\Downloads\ssf spec\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL1_BMAD (6)\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL1_BMAD\academic-ai-compute-tuqs
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs
 configfile: pyproject.toml
 testpaths: tests
-plugins: anyio-4.13.0, langsmith-0.7.25, cov-7.1.0
-collected 93 items
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 97 items
 
-tests\contract\test_openapi_contract.py .....                            [  5%]
-tests\integration\test_atomic_consumption.py ..                          [  7%]
-tests\integration\test_migrations.py .....                               [ 12%]
-tests\integration\test_story_8_4_atomic_reservation.py .....             [ 18%]
-tests\unit\test_domain_quota_service.py ..................               [ 37%]
-tests\unit\test_error_handling.py ...........                            [ 49%]
-tests\unit\test_fleet_and_health.py ...                                  [ 52%]
-tests\unit\test_settings.py ......                                       [ 59%]
-tests\unit\test_story_8_1_ledger_ingestion.py .............              [ 73%]
-tests\unit\test_story_8_2_soft_warning.py .........                      [ 82%]
-tests\unit\test_story_8_3_hard_denial.py .........                       [ 92%]
-tests\unit\test_story_8_5_midnight_reset.py .......                      [100%]
+tests/contract/test_openapi_contract.py::test_openapi_version PASSED     [  1%]
+tests/contract/test_openapi_contract.py::test_same_operations PASSED     [  2%]
+tests/contract/test_openapi_contract.py::test_same_status_codes_and_payload_schemas PASSED [  3%]
+tests/contract/test_openapi_contract.py::test_component_schemas_match PASSED [  4%]
+tests/contract/test_openapi_contract.py::test_no_unplanned_live_schemas PASSED [  5%]
+tests/integration/test_atomic_consumption.py::test_concurrent_events_do_not_lose_updates PASSED [  6%]
+tests/integration/test_atomic_consumption.py::test_failed_ledger_insert_rolls_back_counter PASSED [  7%]
+tests/integration/test_migrations.py::test_migration_matches_orm_metadata PASSED [  8%]
+tests/integration/test_migrations.py::test_migration_is_idempotent PASSED [  9%]
+tests/integration/test_migrations.py::test_counters_are_bigint_after_migration PASSED [ 10%]
+tests/integration/test_migrations.py::test_upgrade_from_0001_preserves_existing_rows PASSED [ 11%]
+tests/integration/test_migrations.py::test_percent_sign_in_database_url_does_not_break_migrations PASSED [ 12%]
+tests/integration/test_story_8_4_atomic_reservation.py::test_bdd_scenario_atomic_adjudication_prevents_overdraft PASSED [ 13%]
+tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_decrements_balance_by_exact_amount PASSED [ 14%]
+tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_rejected_when_insufficient_balance PASSED [ 15%]
+tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_invalid_zero_tokens PASSED [ 16%]
+tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_new_user_uses_default_limit PASSED [ 17%]
+tests/unit/test_domain_quota_service.py::test_invalid_token_counts_raise[-1-5] PASSED [ 18%]
+tests/unit/test_domain_quota_service.py::test_invalid_token_counts_raise[5--1] PASSED [ 19%]
+tests/unit/test_domain_quota_service.py::test_invalid_token_counts_raise[0-0] PASSED [ 20%]
+tests/unit/test_domain_quota_service.py::test_build_ledger_entry_totals_and_timestamp PASSED [ 21%]
+tests/unit/test_domain_quota_service.py::test_soft_warning_threshold[79999-False] PASSED [ 22%]
+tests/unit/test_domain_quota_service.py::test_soft_warning_threshold[80000-True] PASSED [ 23%]
+tests/unit/test_domain_quota_service.py::test_soft_warning_threshold[100000-True] PASSED [ 24%]
+tests/unit/test_domain_quota_service.py::test_crossing_detected_only_on_transition PASSED [ 25%]
+tests/unit/test_domain_quota_service.py::test_allowance_zero_tolerance[99500-500-True] PASSED [ 26%]
+tests/unit/test_domain_quota_service.py::test_allowance_zero_tolerance[99501-500-False] PASSED [ 27%]
+tests/unit/test_domain_quota_service.py::test_allowance_zero_tolerance[100000-1-False] PASSED [ 28%]
+tests/unit/test_domain_quota_service.py::test_allowance_zero_tolerance[0-100000-True] PASSED [ 29%]
+tests/unit/test_domain_quota_service.py::test_allowance_zero_tolerance[0-100001-False] PASSED [ 30%]
+tests/unit/test_domain_quota_service.py::test_allowance_rejects_non_positive_request PASSED [ 31%]
+tests/unit/test_domain_quota_service.py::test_remaining_balance_never_negative PASSED [ 32%]
+tests/unit/test_domain_quota_service.py::test_next_daily_reset_is_next_utc_midnight PASSED [ 34%]
+tests/unit/test_domain_quota_service.py::test_period_key_and_reset_come_from_the_same_instant PASSED [ 35%]
+tests/unit/test_domain_quota_service.py::test_naive_datetimes_are_treated_as_utc PASSED [ 36%]
+tests/unit/test_error_handling.py::test_unknown_route_returns_error_body PASSED [ 37%]
+tests/unit/test_error_handling.py::test_correlation_id_is_echoed PASSED  [ 38%]
+tests/unit/test_error_handling.py::test_storage_unavailable_fails_closed_with_503 PASSED [ 39%]
+tests/unit/test_error_handling.py::test_unexpected_error_returns_structured_500 PASSED [ 40%]
+tests/unit/test_error_handling.py::test_read_paths_fail_closed_on_real_database_error[get-/api/v1/tokens/balance/sam-None] PASSED [ 41%]
+tests/unit/test_error_handling.py::test_read_paths_fail_closed_on_real_database_error[post-/api/v1/tokens/check-allowance-payload1] PASSED [ 42%]
+tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[bad id with spaces] PASSED [ 43%]
+tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[supplied1] PASSED [ 44%]
+tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[evil;Injected=yes] PASSED [ 45%]
+tests/unit/test_error_handling.py::test_storage_error_subclass_still_maps_to_503 PASSED [ 46%]
+tests/unit/test_error_handling.py::test_error_handler_survives_a_failing_clock PASSED [ 47%]
+tests/unit/test_fleet_and_health.py::test_root_endpoint PASSED           [ 48%]
+tests/unit/test_fleet_and_health.py::test_health_check_probe PASSED      [ 49%]
+tests/unit/test_fleet_and_health.py::test_fleet_inventory_32_nodes_composition PASSED [ 50%]
+tests/unit/test_settings.py::test_invalid_settings_are_rejected[overrides0] PASSED [ 51%]
+tests/unit/test_settings.py::test_invalid_settings_are_rejected[overrides1] PASSED [ 52%]
+tests/unit/test_settings.py::test_invalid_settings_are_rejected[overrides2] PASSED [ 53%]
+tests/unit/test_settings.py::test_invalid_settings_are_rejected[overrides3] PASSED [ 54%]
+tests/unit/test_settings.py::test_invalid_settings_are_rejected[overrides4] PASSED [ 55%]
+tests/unit/test_settings.py::test_log_level_is_normalised PASSED         [ 56%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_bdd_scenario_ingest_token_event PASSED [ 57%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_successive_token_events_accumulation PASSED [ 58%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_first_event_provisions_daily_quota PASSED [ 59%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_invalid_negative_tokens_rejected PASSED [ 60%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_zero_tokens_event_rejected PASSED [ 61%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_oversized_token_count_rejected PASSED [ 62%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_missing_subject_is_rejected PASSED [ 63%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_token_counts_must_be_json_integers[prompt_tokens-500] PASSED [ 64%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_token_counts_must_be_json_integers[prompt_tokens-500.0] PASSED [ 65%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_token_counts_must_be_json_integers[completion_tokens-True] PASSED [ 67%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_user_id_with_whitespace_is_rejected[ sam] PASSED [ 68%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_user_id_with_whitespace_is_rejected[sam ] PASSED [ 69%]
+tests/unit/test_story_8_1_ledger_ingestion.py::test_story_8_1_user_id_with_whitespace_is_rejected[s am] PASSED [ 70%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_bdd_scenario_soft_warning_at_82_percent PASSED [ 71%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_crossing_80_percent_during_ingestion PASSED [ 72%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_below_80_percent_no_warning PASSED [ 73%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_exact_80_percent_boundary_triggers_warning PASSED [ 74%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_warning_header_on_allowance_checks PASSED [ 75%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_balance_query_is_read_only PASSED [ 76%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_seeded_fixture_quotas PASSED [ 77%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_balance_path_user_id_is_validated[uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu] PASSED [ 78%]
+tests/unit/test_story_8_2_soft_warning.py::test_story_8_2_balance_path_user_id_is_validated[s%20am] PASSED [ 79%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_bdd_scenario_hard_denial_when_exhausted PASSED [ 80%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_allowed_when_within_budget PASSED [ 81%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_boundary_condition_exact_ceiling_allowed PASSED [ 82%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_boundary_condition_one_token_over_denied PASSED [ 83%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_invalid_zero_or_negative_request[0] PASSED [ 84%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_invalid_zero_or_negative_request[-100] PASSED [ 85%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_new_day_resets_allowance PASSED [ 86%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_allowance_check_is_read_only PASSED [ 87%]
+tests/unit/test_story_8_3_hard_denial.py::test_story_8_3_request_larger_than_any_limit_is_an_explained_denial PASSED [ 88%]
+tests/unit/test_story_8_5_midnight_reset.py::test_rollover_creates_new_rows_preserves_history PASSED [ 89%]
+tests/unit/test_story_8_5_midnight_reset.py::test_rollover_never_erases_current_usage_and_is_idempotent PASSED [ 90%]
+tests/unit/test_story_8_5_midnight_reset.py::test_rollover_uses_latest_previous_limit PASSED [ 91%]
+tests/unit/test_story_8_5_midnight_reset.py::test_empty_rollover PASSED  [ 92%]
+tests/unit/test_story_8_5_midnight_reset.py::test_administration_fails_closed PASSED [ 93%]
+tests/unit/test_story_8_5_midnight_reset.py::test_seed_reports_actual_insertions_and_previous_period PASSED [ 94%]
+tests/unit/test_story_8_5_midnight_reset.py::test_rollover_preserves_real_consumption_and_ledger PASSED [ 95%]
+tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_renders_green_for_low_usage PASSED [ 96%]
+tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_renders_amber_at_85_percent PASSED [ 97%]
+tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_renders_red_at_100_percent PASSED [ 98%]
+tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_rejects_invalid_user_id PASSED [100%]
 
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.6-final-0 _______________
 
-Name                       Stmts   Miss Branch BrPart  Cover   Missing
-----------------------------------------------------------------------
-src\domain\__init__.py         4      0      0      0   100%
-src\domain\exceptions.py      16      0      0      0   100%
-src\domain\models.py          60      1      4      1    97%   67
-src\domain\services.py        39      0      8      0   100%
-----------------------------------------------------------------------
-TOTAL                        119      1     12      1    98%
-============================= 93 passed in 17.46s =============================
+Name                                      Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------
+src\__init__.py                               0      0      0      0   100%
+src\adapters\inbound\__init__.py              3      0      0      0   100%
+src\adapters\inbound\errors.py               48      0      0      0   100%
+src\adapters\inbound\router.py              107      4     16      1    96%   315-317, 347
+src\adapters\inbound\schemas.py              92      0      0      0   100%
+src\adapters\outbound\__init__.py             5      0      0      0   100%
+src\adapters\outbound\db.py                  44      4      2      1    89%   71->78, 91-95
+src\adapters\outbound\fleet_adapter.py       25      3      6      3    81%   26-28, 33
+src\adapters\outbound\migrations.py          10      0      0      0   100%
+src\adapters\outbound\sql_repository.py      83     18      8      2    78%   12, 16, 82-83, 164-169, 194-199, 205-206
+src\adapters\outbound\system_clock.py         5      1      0      0    80%   10
+src\application\__init__.py                   2      0      0      0   100%
+src\application\use_cases.py                 82      1      6      1    98%   112
+src\composition.py                           33      1      0      0    97%   35
+src\config.py                                32      0      4      0   100%
+src\domain\__init__.py                        4      0      0      0   100%
+src\domain\exceptions.py                     16      0      0      0   100%
+src\domain\models.py                         60      1      4      1    97%   67
+src\domain\services.py                       39      0      8      0   100%
+src\main.py                                  32      7      8      3    70%   10-12, 30-31, 62-63
+src\ports\__init__.py                         4      0      0      0   100%
+src\ports\clock.py                            8      1      0      0    88%   16
+src\ports\fleet.py                            9      2      0      0    78%   10, 14
+src\ports\repository.py                      13      0      0      0   100%
+-------------------------------------------------------------------------------------
+TOTAL                                       756     43     62     12    93%
+Required test coverage of 90% reached. Total coverage: 93.03%
+======================== 97 passed, 1 warning in 9.25s ========================
+
+added 6 packages, and audited 7 packages in 4s
+
+found 0 vulnerabilities
+[WebServer] INFO:     Started server process [9552]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] 2026-12-07 19:07:19,028 INFO [alembic.runtime.migration] Context impl SQLiteImpl.
+[WebServer] 2026-12-07 19:07:19,028 INFO [alembic.runtime.migration] Will assume non-transactional DDL.
+[WebServer] 2026-12-07 19:07:19,062 INFO [alembic.runtime.migration] Running upgrade  -> 0001, Initial TUQS schema: user_quotas and token_ledger (Stories 8.1-8.3).
+[WebServer] 2026-12-07 19:07:19,108 INFO [alembic.runtime.migration] Running upgrade 0001 -> 0002, Widen token counters to BIGINT (PRD FR-5, AD-3).
+[WebServer] 2026-12-07 19:07:19,156 INFO [src.main] database migrated to head
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+Running 3 tests using 1 worker
+
+[WebServer] 2026-12-07 19:07:24,409 INFO [src.application.use_cases] token_event_recorded user=sam_1796688444346 subject=E2E-TEST total=95000 used=95000 limit=100000
+[WebServer] 2026-12-07 19:07:24,420 WARNING [src.application.use_cases] quota_warning_crossed user=sam_1796688444346 threshold=80% remaining=5000
+[WebServer] 2026-12-07 19:07:24,859 INFO [src.application.use_cases] token_event_recorded user=sam_1796688444346 subject=E2E-TEST total=6000 used=101000 limit=100000
+[WebServer] 2026-12-07 19:07:24,859 WARNING [src.application.use_cases] quota_overrun user=sam_1796688444346 used=101000 limit=100000
+  ok 1 [chromium] › quota-breach-alert.spec.ts:42:3 › Story 8.6: Real-Time Usage Ledger & Quota Breach Alert Banner › Scenario: Quota meter turns red and displays breach banner at 100% consumption (7.3s)
+[WebServer] 2026-12-07 19:07:31,730 INFO [src.application.use_cases] token_event_recorded user=sam_1796688451714 subject=E2E-TEST total=50000 used=50000 limit=100000
+[WebServer] 2026-12-07 19:07:31,985 INFO [src.application.use_cases] token_event_recorded user=sam_1796688451714 subject=E2E-TEST total=32000 used=82000 limit=100000
+[WebServer] 2026-12-07 19:07:31,985 WARNING [src.application.use_cases] quota_warning_crossed user=sam_1796688451714 threshold=80% remaining=18000
+  ok 2 [chromium] › quota-breach-alert.spec.ts:90:3 › Story 8.6: Real-Time Usage Ledger & Quota Breach Alert Banner › Meter colour transitions: Green (< 80%) → Amber (>= 80%) (6.5s)
+  ok 3 [chromium] › quota-breach-alert.spec.ts:116:3 › Story 8.6: Real-Time Usage Ledger & Quota Breach Alert Banner › Fresh student shows 0 tokens used and green meter (416ms)
+
+  3 passed (23.2s)
+
+>>> Running: C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Scripts\python.exe -m ruff check . (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs)
+
+>>> Running: C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Scripts\python.exe -m pytest --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=90 (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs)
+
+>>> Running: C:\Program Files\nodejs\npm.CMD ci (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs\tests\e2e)
+
+>>> Running: C:\Program Files\nodejs\npx.CMD playwright test --trace on (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs\tests\e2e)
+
+QUALITY GATE RESULT: PASS
+EXIT CODE: 0

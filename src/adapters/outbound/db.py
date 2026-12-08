@@ -10,6 +10,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     create_engine,
+    event,
 )
 from sqlalchemy.orm import declarative_base, sessionmaker
 
@@ -64,7 +65,17 @@ def _connect_args(url: str) -> dict:
 
 
 def build_engine(url: str):
-    return create_engine(url, connect_args=_connect_args(url))
+    is_file_sqlite = url.startswith("sqlite") and ":memory:" not in url and url != "sqlite://"
+    kwargs = {"pool_size": 25, "max_overflow": 50} if is_file_sqlite else {}
+    eng = create_engine(url, connect_args=_connect_args(url), **kwargs)
+    if is_file_sqlite:
+        @event.listens_for(eng, "connect")
+        def _set_sqlite_pragmas(dbapi_conn, _connection_record):
+            cursor = dbapi_conn.cursor()
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.execute("PRAGMA synchronous=NORMAL")
+            cursor.close()
+    return eng
 
 
 engine = build_engine(settings.DATABASE_URL)

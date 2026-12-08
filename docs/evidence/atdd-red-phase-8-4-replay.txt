@@ -1,0 +1,65 @@
+Story 8.4 / AD-19 - ATDD red-phase REPLAY (Flow A)
+Generated: 2026-12-08T00:01:56Z
+Python 3.12.6 on Windows 11
+NOTE: retroactive, reproducible replay. The original chronological red-phase
+console log was not preserved; this file does not claim to be that run.
+
+===== PHASE 1 - RED (pre-implementation stub: NotImplementedError) | exit code 1 =====
+$ python -m pytest tests/integration/test_story_8_4_atomic_reservation.py -q --tb=line -rfE
+FFF.F                                                                    [100%]
+================================== FAILURES ===================================
+E   NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+C:\Users\alexd\AppData\Local\Temp\atdd-replay-7otv6_sk\src\adapters\outbound\sql_repository.py:96: NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+E   NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+C:\Users\alexd\AppData\Local\Temp\atdd-replay-7otv6_sk\src\adapters\outbound\sql_repository.py:96: NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+E   NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+C:\Users\alexd\AppData\Local\Temp\atdd-replay-7otv6_sk\src\adapters\outbound\sql_repository.py:96: NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+E   NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+C:\Users\alexd\AppData\Local\Temp\atdd-replay-7otv6_sk\src\adapters\outbound\sql_repository.py:96: NotImplementedError: reserve_tokens is unimplemented (ATDD red phase)
+============================== warnings summary ===============================
+..\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_story_8_4_atomic_reservation.py::test_bdd_scenario_atomic_adjudication_prevents_overdraft
+FAILED tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_decrements_balance_by_exact_amount
+FAILED tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_rejected_when_insufficient_balance
+FAILED tests/integration/test_story_8_4_atomic_reservation.py::test_reservation_new_user_uses_default_limit
+4 failed, 1 passed, 1 warning in 0.45s
+
+
+===== PHASE 2 - RED (naive check-then-act read-modify-write) | exit code 1 =====
+$ python -m pytest tests/integration/test_story_8_4_atomic_reservation.py -q --tb=line -rfE
+F....                                                                    [100%]
+================================== FAILURES ===================================
+E   assert [200, 200] == [200, 429]
+      
+      At index 1 diff: 200 != 429
+      Use -v to get more diff
+C:\Users\alexd\AppData\Local\Temp\atdd-replay-l0m78l6l\tests\integration\test_story_8_4_atomic_reservation.py:86: assert [200, 200] == [200, 429]
+============================== warnings summary ===============================
+..\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_story_8_4_atomic_reservation.py::test_bdd_scenario_atomic_adjudication_prevents_overdraft
+1 failed, 4 passed, 1 warning in 0.42s
+
+
+===== PHASE 3 - GREEN (production atomic conditional UPDATE) | exit code 0 =====
+$ python -m pytest tests/integration/test_story_8_4_atomic_reservation.py -q --tb=line -rfE
+.....                                                                    [100%]
+============================== warnings summary ===============================
+..\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 0.88s
+
+
+REPLAY VERDICT: OK (red, red, green)

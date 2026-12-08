@@ -1,0 +1,234 @@
+{
+    "metrics": {
+        "data_sent": {
+            "count": 646932,
+            "rate": 46180.11508366329
+        },
+        "concurrent_read_errors": {
+            "passes": 0,
+            "fails": 4042,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 8.7279,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.010908835208471213
+        },
+        "data_received": {
+            "rate": 204898.15225645303,
+            "count": 2870395
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 6044,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "reset_duration_ms": {
+            "avg": 42,
+            "min": 42,
+            "med": 42,
+            "max": 42,
+            "p(90)": 42,
+            "p(95)": 42,
+            "p(99)": 42,
+            "thresholds": {
+                "max<2000": false
+            }
+        },
+        "verification_failures": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_receiving": {
+            "p(95)": 3.0894850000000003,
+            "p(99)": 4.518065999999996,
+            "avg": 0.7491108537392442,
+            "min": 0,
+            "med": 0.4498,
+            "max": 15.8848,
+            "p(90)": 2.1793
+        },
+        "vus_max": {
+            "value": 51,
+            "min": 51,
+            "max": 51
+        },
+        "reset_success": {
+            "passes": 1,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "max": 321.1838,
+            "p(90)": 116.31483999999999,
+            "p(95)": 127.41662499999981,
+            "p(99)": 174.18541799999986,
+            "avg": 42.72840650231642,
+            "min": 0,
+            "med": 5.301550000000001
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 42.72840650231642,
+            "min": 0,
+            "med": 5.301550000000001,
+            "max": 321.1838,
+            "p(90)": 116.31483999999999,
+            "p(95)": 127.41662499999981,
+            "p(99)": 174.18541799999986
+        },
+        "iteration_duration": {
+            "max": 281.1177,
+            "p(90)": 122.89104,
+            "p(95)": 134.0801,
+            "p(99)": 204.67510199999984,
+            "avg": 62.11748006430872,
+            "min": 0.7249,
+            "med": 78.7019
+        },
+        "http_reqs": {
+            "count": 6044,
+            "rate": 431.4404227425153
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 50
+        },
+        "concurrent_read_latency_ms": {
+            "p(90)": 122.08930000000001,
+            "p(95)": 133.44120499999997,
+            "p(99)": 204.31886600000038,
+            "avg": 61.723299876298896,
+            "min": 0.7249,
+            "med": 78.4728,
+            "max": 269.6268,
+            "thresholds": {
+                "p(95)<1000": false,
+                "p(99)<1500": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "iterations": {
+            "count": 4043,
+            "rate": 288.602519713433
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 6045,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "balances_verified": {
+            "count": 2000,
+            "rate": 142.76651976919766,
+            "thresholds": {
+                "count==2000": false
+            }
+        },
+        "http_req_blocked": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.6235199999999982,
+            "avg": 0.02379346459298478,
+            "min": 0,
+            "med": 0,
+            "max": 8.7279
+        },
+        "http_req_sending": {
+            "p(95)": 0.5144699999999999,
+            "p(99)": 0.6662689999999996,
+            "avg": 0.040862640635340806,
+            "min": 0,
+            "med": 0,
+            "max": 4.8242,
+            "p(90)": 0
+        },
+        "http_req_waiting": {
+            "p(95)": 126.42619499999998,
+            "p(99)": 173.87104999999997,
+            "avg": 41.93843300794174,
+            "min": 0,
+            "med": 4.93685,
+            "max": 314.0714,
+            "p(90)": 115.47519
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "teardown": {
+                "groups": {},
+                "checks": {
+                    "post-reset row exists with zero usage and carried limit": {
+                        "name": "post-reset row exists with zero usage and carried limit",
+                        "path": "::teardown::post-reset row exists with zero usage and carried limit",
+                        "id": "c47fece716ff69c50ebae861fa2e9906",
+                        "passes": 2000,
+                        "fails": 0
+                    }
+                },
+                "name": "teardown",
+                "path": "::teardown",
+                "id": "a8a9942382e8ffe2e56ef29e664b8229"
+            }
+        },
+        "checks": {
+            "concurrent read is HTTP 200 with requested user": {
+                "id": "872fd760dd805dc54249801e1f81c2b1",
+                "passes": 4042,
+                "fails": 0,
+                "name": "concurrent read is HTTP 200 with requested user",
+                "path": "::concurrent read is HTTP 200 with requested user"
+            },
+            "reset returns 200": {
+                "passes": 1,
+                "fails": 0,
+                "name": "reset returns 200",
+                "path": "::reset returns 200",
+                "id": "8ba97ced7112c0f56dde1e767348ec90"
+            },
+            "reset creates exactly 2000 period buckets": {
+                "name": "reset creates exactly 2000 period buckets",
+                "path": "::reset creates exactly 2000 period buckets",
+                "id": "a7b7138751c81a51d10d62b75cc68e24",
+                "passes": 1,
+                "fails": 0
+            },
+            "reset elapsed < 2000 ms": {
+                "passes": 1,
+                "fails": 0,
+                "name": "reset elapsed < 2000 ms",
+                "path": "::reset elapsed < 2000 ms",
+                "id": "d7355fa1c4e61942cf7be12877849722"
+            }
+        }
+    }
+}

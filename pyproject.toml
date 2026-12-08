@@ -25,7 +25,8 @@ dev = [
     "pytest-cov>=4.1.0",
     "httpx>=0.27.0",
     "pyyaml>=6.0",
-    "ruff>=0.3.0"
+    # Pinned: newer ruff releases enable extra default rules (see [tool.ruff.lint])
+    "ruff>=0.3.0,<0.12"
 ]
 
 [build-system]
@@ -45,3 +46,7 @@ addopts = "-v --tb=short"
 [tool.ruff]
 line-length = 110
 target-version = "py311"
+
+[tool.ruff.lint]
+# Explicit rule set so `ruff check .` gives the same result on any ruff version
+select = ["E4", "E7", "E9", "F"]

@@ -16,7 +16,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src.adapters.inbound.schemas import ErrorBody
 from src.composition import get_clock
-from src.domain.exceptions import DomainError, InvalidTokenCountError, QuotaExceededError, StorageUnavailableError
+from src.domain.exceptions import DomainError, InvalidTokenCountError, StorageUnavailableError
 
 logger = logging.getLogger(__name__)
 
