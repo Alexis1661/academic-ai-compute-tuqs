@@ -151,4 +151,5 @@ quality_summary:
   nfr_rollover: "PASS (k6 v2.4.0, 2 runs): 2,000 buckets rolled over in 42 ms / 168 ms (< 2,000 ms), 0 errors over 4,042 / 4,468 reads, read p95 133.44 / 159.83 ms (< 1,000 ms)"
   atdd_red_phase: "Replay: stub 4 failed -> naive read-modify-write 1 failed ([200, 200] != [200, 429]) -> production 5 passed"
   nfr_mapping: "NFR-1..NFR-15 mapped in traceability-matrix.md section 5 (PASS / PARTIAL / DEFERRED)"
+  ci_run: "https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783 (PR #1, commit 9470ce1): lint-and-pytest, playwright-e2e-traces, nfr-k6-gate, quality-gate-verdict all success"
   release_gate: "PASS"

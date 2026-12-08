@@ -5,7 +5,7 @@
 **Lead Architect:** Alexis Delgado · **Test Lead:** Valentina Gómez  
 **Skill:** `bmad-testarch-trace`  
 **Automated Gate Verdict:** **PASS** for the Impl-2 scope (Stories 8.1–8.6 + OpenAPI v1.2.0 + k6 NFR gate + Playwright forensic traces). PRD NFRs that belong to the wider platform are mapped in §5 with an explicit status (PASS / PARTIAL / DEFERRED); none is left unmapped.  
-**Last verification:** 2026-12-07 (clean virtual environment, `pip install -e ".[dev]"`, ruff 0.11.13, k6 v2.4.0).
+**Last verification:** 2026-12-07 local (clean virtual environment, `pip install -e ".[dev]"`, ruff 0.11.13, k6 v2.4.0) and GitHub Actions [run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783) — all 4 jobs successful.
 
 ---
 
@@ -55,8 +55,8 @@ Remaining PRD functional requirements (`FR-2`, `FR-3`, `FR-5`, `FR-8`, `FR-9`, `
 | **Static Lint (`ruff`)** | 0 violations, reproducible on any machine | Rule set pinned in `pyproject.toml` (`[tool.ruff.lint] select = ["E4","E7","E9","F"]`, `ruff>=0.3.0,<0.12`). `ruff check .` -> All checks passed (also passes on ruff 0.17.6 thanks to the explicit rule set) | `lint-and-pytest` | **PASS** |
 | **Testing Pyramid & Coverage** | Unit + Integration + Contract + E2E; >= 90% branch coverage | **97 Python tests passed** (80 unit, 12 integration, 5 contract): **93%** `src/` (statements + branches), **98%** `src/domain/`; **3 Playwright E2E passed**. Gate enforced locally and in CI with `--cov-fail-under=90` ([`test-evidence-impl2-final.txt`](test-evidence-impl2-final.txt)) | `lint-and-pytest`, `playwright-e2e-traces` | **PASS** |
 | **Story 8.4 ATDD red phase** | Test witnessed failing for the authentic reason before production code | Reproducible replay: stub -> `4 failed, 1 passed`; naive check-then-act -> `assert [200, 200] == [200, 429]` (overdraft); production -> `5 passed` ([`evidence/atdd-red-phase-8-4-replay.txt`](evidence/atdd-red-phase-8-4-replay.txt)). The original chronological red-phase console log was not preserved; the replay is labelled as such. | local (`scripts/replay_atdd_red_phase.py`) | **PASS** |
-| **Story 8.5 k6 NFR gate** | 2,000 buckets rolled over in `< 2.0 s` under 50 concurrent readers; 0 read errors; read `p95 < 1,000 ms`, `p99 < 1,500 ms`; `http_req_failed == 0` | k6 v2.4.0, 4 Uvicorn workers, isolated SQLite WAL DB. **Run 1:** reset 42 ms, 4,042 reads, 0 errors, p95 133.44 ms, p99 204.31 ms. **Run 2:** reset 168 ms, 4,468 reads, 0 errors, p95 159.83 ms, p99 197.91 ms. All thresholds passed (k6 exit 0); SQL audit: 2,000 prior rows unchanged + 2,000 current rows at 0 with carried limit 120,000 | `nfr-k6-gate` | **PASS** |
-| **Story 8.6 Web E2E + Trace** | Green -> Amber -> Red + breach banner via POM, 0 `waitForTimeout`, `trace.zip` captured | `npx playwright test --trace on` -> **3 passed**; trace archived at [`evidence/playwright-pass-trace.zip`](evidence/playwright-pass-trace.zip); CI job configured to upload `trace.zip` + HTML report (`actions/upload-artifact@v4`, 14 days) | `playwright-e2e-traces` | **PASS** |
+| **Story 8.5 k6 NFR gate** | 2,000 buckets rolled over in `< 2.0 s` under 50 concurrent readers; 0 read errors; read `p95 < 1,000 ms`, `p99 < 1,500 ms`; `http_req_failed == 0` | k6 v2.4.0, 4 Uvicorn workers, isolated SQLite WAL DB. **Run 1:** reset 42 ms, 4,042 reads, 0 errors, p95 133.44 ms, p99 204.31 ms. **Run 2:** reset 168 ms, 4,468 reads, 0 errors, p95 159.83 ms, p99 197.91 ms. All thresholds passed (k6 exit 0); SQL audit: 2,000 prior rows unchanged + 2,000 current rows at 0 with carried limit 120,000. **CI ([run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783)):** reset 78 ms, 13,768 reads, 0 errors, p95 39.46 ms, p99 84.41 ms | `nfr-k6-gate` | **PASS** |
+| **Story 8.6 Web E2E + Trace** | Green -> Amber -> Red + breach banner via POM, 0 `waitForTimeout`, `trace.zip` captured | `npx playwright test --trace on` -> **3 passed**; trace archived at [`evidence/playwright-pass-trace.zip`](evidence/playwright-pass-trace.zip); captured on CI in [run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783) (3 passed, `trace.zip` uploaded as artifact, copies in `evidence/ci/`) | `playwright-e2e-traces` | **PASS** |
 | **Contract Drift Guard** | Running FastAPI app matches `docs/contracts/openapi.yaml` (v1.2.0) | `contract/test_openapi_contract.py` -> **5 passed** (Impl-1 + Impl-2 routes & schemas) | `lint-and-pytest` | **PASS** |
 
 **Latency budget scope.** The k6 read budget (`p95 < 1,000 ms`) applies to balance reads on the SQLite reference environment while the 2,000-row rollover runs; it sits below the 2 s read timeout. PRD `NFR-1` (admission `p95 <= 50 ms` at 100 concurrent requests on PostgreSQL) is a different endpoint and environment and is **not** claimed here (see §5). Earlier November runs (`evidence/k6-run-*.txt` without the `impl2-final` suffix) used the previous `p95 < 50 ms` read threshold and all failed it (k6 exit 99); they are kept unchanged as history.
@@ -106,3 +106,14 @@ Full platform PRD (`docs/prd.md`) items from Solu-2 planned beyond Module 8's 6 
    - `python run_quality_gate.py` runs Ruff + Pytest with `--cov-fail-under=90` (same thresholds as CI).
    - `python run_quality_gate.py --e2e` additionally bootstraps `tests/e2e/node_modules` (if absent) and runs Playwright with `--trace on`.
    - k6 is not part of the local runner because it needs a running service; the exact manual procedure is in [`evidence/k6-conditions.md`](evidence/k6-conditions.md).
+
+3. **CI execution evidence (GitHub Actions run [#47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783), [PR #1](https://github.com/Alexis1661/academic-ai-compute-tuqs/pull/1), commit `9470ce1`, 2026-12-08 00:11–00:13 UTC, `ubuntu` runner, Python 3.12.16):**
+
+   | Job | Result | Key output |
+   |---|---|---|
+   | `lint-and-pytest` | success | ruff 0.11.13 `All checks passed!`; `97 passed`; `Required test coverage of 90% reached. Total coverage: 93.03%` |
+   | `playwright-e2e-traces` | success | `3 passed (14.4s)`; artifact `playwright-forensic-traces` with 3 `trace.zip` + HTML report |
+   | `nfr-k6-gate` | success | k6 v2.4.0: reset 78 ms, 2,000 rows created; 13,768 reads, 0 errors; read p95 39.46 ms, p99 84.41 ms; `http_req_failed` 0 / 15,770; artifact `k6-nfr-summary` |
+   | `quality-gate-verdict` | success | runs only after the three jobs above succeed |
+
+   Copies of the CI artifacts are archived in [`evidence/ci/`](evidence/ci/): `ci-run-47951478783.log` (full job logs), `ci-k6-summary.json`, and the three CI traces (`playwright-ci-trace-breach-banner.zip`, `playwright-ci-trace-green-to-amber.zip`, `playwright-ci-trace-fresh-student.zip`).

@@ -47,7 +47,7 @@ Building on the Impl-1 Ports & Adapters foundation (`src/domain`, `src/applicati
 - **Mandated Flow:** **Flow E: Playwright E2E with Page Object Model**
 - **Technical Challenge:** Verify live meter updates (`Green < 80% -> Amber >= 80% -> Red 100%`) and the accessible `role="alert"` breach banner without brittle CSS timing flakiness or hardcoded sleeps.
 - **Code Implemented:** `GET /student/quota` (`src/adapters/inbound/router.py`), reactive Jinja2 + polling UI (`src/frontend/templates/quota_dashboard.html`), Page Object (`tests/e2e/pages/UsageDashboardPage.ts`), E2E spec (`tests/e2e/quota-breach-alert.spec.ts`), and unit rendering tests (`tests/unit/test_story_8_6_dashboard.py`).
-- **Test Evidence:** `npx playwright test --trace on` -> **3 passed (22.6s)** on Chromium with zero `waitForTimeout()`/`time.sleep()` calls; forensic visual trace saved at [`evidence/playwright-pass-trace.zip`](evidence/playwright-pass-trace.zip).
+- **Test Evidence:** `npx playwright test --trace on` -> **3 passed (22.6s)** on Chromium with zero `waitForTimeout()`/`time.sleep()` calls; forensic visual trace saved at [`evidence/playwright-pass-trace.zip`](evidence/playwright-pass-trace.zip). On CI ([run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783)) the same suite passed (`3 passed (14.4s)`) and uploaded one `trace.zip` per test; copies are in [`evidence/ci/`](evidence/ci/).
 
 ---
 
@@ -61,7 +61,7 @@ Building on the Impl-1 Ports & Adapters foundation (`src/domain`, `src/applicati
 | `python run_quality_gate.py --e2e` | **QUALITY GATE RESULT: PASS** | [`test-evidence-impl2-final.txt`](test-evidence-impl2-final.txt) |
 | `python scripts/replay_atdd_red_phase.py` | **red (4 failed) → red (overdraft caught) → green (5 passed)** | [`evidence/atdd-red-phase-8-4-replay.txt`](evidence/atdd-red-phase-8-4-replay.txt) |
 | `k6 run tests/nfr/quota-batch-reset.js` (procedure in `evidence/k6-conditions.md`) | **All thresholds passed** (2 runs) | [`evidence/k6-run-impl2-final-run1.txt`](evidence/k6-run-impl2-final-run1.txt), [`run2`](evidence/k6-run-impl2-final-run2.txt) |
-| GitHub Actions CI Workflow | Automated 4-stage pipeline (`lint-and-pytest`, `playwright-e2e-traces`, `nfr-k6-gate`, `quality-gate-verdict`) | [`../.github/workflows/ci-quality-gate.yml`](../.github/workflows/ci-quality-gate.yml) |
+| GitHub Actions CI Workflow ([run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783), [PR #1](https://github.com/Alexis1661/academic-ai-compute-tuqs/pull/1)) | **All 4 jobs successful**: ruff clean, 97 passed / 93.03% coverage, Playwright 3 passed + 3 `trace.zip` artifacts, k6 reset 78 ms / 0 errors / read p95 39.46 ms | [`../.github/workflows/ci-quality-gate.yml`](../.github/workflows/ci-quality-gate.yml), [`evidence/ci/`](evidence/ci/) |
 
 ### Note on Historical NFR Investigation Files
 The November 2026 k6 runs (`docs/evidence/k6-run-*.txt` without the `impl2-final` suffix, and `docs/evidence/performance-investigation.md`) used a read threshold of `p95 < 50 ms` taken from PRD `NFR-1`; every one of them failed that threshold (k6 exit 99) while meeting the reset and error criteria. They are kept unchanged as history. The threshold was then replaced by a read budget for the SQLite reference environment (`p95 < 1,000 ms`, `p99 < 1,500 ms`) and the teardown was made non-vacuous; the two `impl2-final` runs above use that final script. PRD `NFR-1` itself is marked DEFERRED in the [traceability matrix](traceability-matrix.md) §5.

@@ -158,7 +158,7 @@ Invariant references (`AD-n`) follow `ARCHITECTURE.md`: `AD-1` one atomic transa
 - **Human Decision:** **ACCEPT & FIX** (Decided by **Alexis Delgado**)
 - **Technical Rationale:** A quality gate that depends on whichever linter version is newest on the day of evaluation is not reproducible. Declaring the rule set explicitly makes the result independent of the ruff version; the upper bound on the version keeps the installed tool consistent with the evidence.
 - **Artifacts Changed:** `pyproject.toml` (`[tool.ruff.lint] select`, `ruff>=0.3.0,<0.12`), `run_quality_gate.py` (`--cov-fail-under=90`, as in CI).
-- **Verification:** `ruff check .` -> All checks passed on ruff 0.11.13 and on ruff 0.17.6.
+- **Verification:** `ruff check .` -> All checks passed on ruff 0.11.13 and on ruff 0.17.6. First executed GitHub Actions run of the workflow: [run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783), all 4 jobs successful.
 
 ---
 
@@ -170,7 +170,7 @@ Invariant references (`AD-n`) follow `ARCHITECTURE.md`: `AD-1` one atomic transa
 - **Human Decision:** **ACCEPT & FIX** (Decided by **Alexis Delgado**)
 - **Technical Rationale:** A gate must carry a latency budget that the reference environment can be held to, and every assertion must be able to fail (Blindly Green trap). The read budget `p95 < 1,000 ms`, `p99 < 1,500 ms` stays below the 2 s read timeout on the SQLite reference environment; `NFR-1` (PostgreSQL admission) is mapped separately as DEFERRED. Seeding a non-default limit (120,000) means the teardown only passes if the reset physically created each current-period row and carried the limit forward.
 - **Artifacts Changed:** `tests/nfr/quota-batch-reset.js`, `docs/evidence/k6-conditions.md`, new `docs/evidence/k6-*-impl2-final-run{1,2}.*`.
-- **Verification:** k6 v2.4.0, two runs on fresh databases, exit 0: reset 42 ms / 168 ms; 0 read errors over 4,042 / 4,468 reads; p95 133.44 / 159.83 ms; p99 204.31 / 197.91 ms; SQL audit confirms 2,000 prior rows unchanged and 2,000 current rows at 0.
+- **Verification:** k6 v2.4.0, two runs on fresh databases, exit 0: reset 42 ms / 168 ms; 0 read errors over 4,042 / 4,468 reads; p95 133.44 / 159.83 ms; p99 204.31 / 197.91 ms; SQL audit confirms 2,000 prior rows unchanged and 2,000 current rows at 0. The CI `nfr-k6-gate` job of [run 47951478783](https://github.com/Alexis1661/academic-ai-compute-tuqs/actions/runs/47951478783) also passed: reset 78 ms, 0 errors over 13,768 reads, p95 39.46 ms.
 
 ---
 
