@@ -35,7 +35,7 @@ The **Token Usage & Quota Service (TUQS)** meters token consumption and enforces
    - Enforces **Invariant AD-19** using conditional atomic SQL decrement (`UPDATE user_quotas SET tokens_used = tokens_used + :req ... WHERE tokens_used + :req <= token_limit`).
    - Verified with a real-connection `threading.Barrier` race suite across 20 iterations: two simultaneous 400-token requests against a 500-token bucket produce **exactly one `200` and one `429`** with `{ remaining_tokens: 100, requested_tokens: 400 }` and zero negative balances.
 5. **Story 8.5 — Midnight Automatic Quota Reset & High-Throughput Batch Rollover (Flow D: NFR / k6)** · `POST /api/v1/quota/cron/midnight-reset` → `200`
-   - Idempotent chunked rollover inserts zero-usage buckets for the current UTC period preserving previous counters and historical ledger entries.
+   - Idempotent single-statement rollover inserts zero-usage buckets for the current UTC period preserving previous counters and historical ledger entries.
    - Protected by `X-Admin-Token` (fail-closed `403` when unset or invalid).
    - Validated under 50 concurrent reader threads/VUs with 2,000 prior-day buckets: rollover completes in **< 2.0 s** with **0 read/lock errors**.
    - *Note:* When run manually on a database whose rows are already on the current UTC date, `buckets_reset` returns `0` because prior-day buckets are what trigger rollover.
@@ -127,9 +127,10 @@ docker compose down
 | Testing Flow | Scope | Command | Result |
 |---|---|---|---|
 | **Flow A (ATDD-First)** | Story 8.4 atomic reservation (`500` left, 2x `400` race) | `pytest tests/integration/test_story_8_4_atomic_reservation.py` | **5 passed** (20 real-connection barrier iterations) |
+| **Flow A red-phase replay** | Same test against stub / naive read-modify-write / production | `python scripts/replay_atdd_red_phase.py` | **red -> red -> green** ([`docs/evidence/atdd-red-phase-8-4-replay.txt`](docs/evidence/atdd-red-phase-8-4-replay.txt)) |
 | **Flow B / C (Unit, Integration, Contract)** | Domain rules, 8.1–8.6 handlers, migrations, OpenAPI schema | `pytest --cov=src --cov-branch` | **97 passed, 0 skipped, 93% src / 98% domain coverage** |
-| **Static Lint** | Typing, imports, style | `ruff check .` | **All checks passed (0 errors)** |
-| **Flow D (NFR Concurrency & k6)** | Story 8.5 2,000-bucket rollover + 50 concurrent readers | `k6 run tests/nfr/quota-batch-reset.js` (also automated in CI) | **0 errors, reset < 2.0 s, 2,000/2,000 rows verified** |
+| **Static Lint** | Syntax, imports, undefined names (rule set pinned in `pyproject.toml`) | `ruff check .` | **All checks passed (0 errors)** |
+| **Flow D (NFR Concurrency & k6)** | Story 8.5 2,000-bucket rollover + 50 concurrent readers | Needs a running service, see below (also automated in CI) | **All thresholds passed**: reset 42–168 ms, 0 errors, read p95 133–160 ms, 2,000/2,000 rows verified |
 | **Flow E (Playwright E2E + POM)** | Story 8.6 `/student/quota` Green -> Amber -> Red + breach banner | `cd tests/e2e && npx playwright test --trace on` | **3 passed**, trace saved to [`docs/evidence/playwright-pass-trace.zip`](docs/evidence/playwright-pass-trace.zip) |
 
 ---
@@ -141,3 +142,17 @@ docker compose down
 - **AI Decision & Human Governance Log:** [`docs/ai-decision-log.md`](docs/ai-decision-log.md)
 - **Impl-2 Walkthrough Report:** [`docs/walkthrough-impl2.md`](docs/walkthrough-impl2.md)
 - **Playwright Forensic Trace:** [`docs/evidence/playwright-pass-trace.zip`](docs/evidence/playwright-pass-trace.zip) (inspect via `npx playwright show-trace docs/evidence/playwright-pass-trace.zip`)
+
+### Running the k6 NFR gate locally (Story 8.5)
+
+k6 needs a running service with test seeding enabled and an isolated, empty database:
+
+```bash
+cd academic-ai-compute-tuqs
+export DATABASE_URL=sqlite:///./k6-nfr.db AUTO_MIGRATE=false APP_ENV=test ENABLE_TEST_SEED=true ADMIN_TOKEN=<temporary-secret>
+alembic upgrade head
+uvicorn src.main:app --host 127.0.0.1 --port 8009 --workers 4 --no-access-log --log-level warning &
+BASE_URL=http://127.0.0.1:8009 k6 run --summary-export docs/evidence/k6-summary.json tests/nfr/quota-batch-reset.js
+```
+
+Delete `k6-nfr.db` before each rerun. Full conditions: [`docs/evidence/k6-conditions.md`](docs/evidence/k6-conditions.md).

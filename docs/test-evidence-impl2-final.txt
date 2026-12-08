@@ -1,14 +1,14 @@
-$ python -m ruff check .
+# Impl-2 final quality gate run (clean virtual environment)
+# Generated: 2026-12-08T00:06:48Z | Python 3.12.6 | ruff 0.11.13 | Windows 11
+$ python run_quality_gate.py --e2e
 All checks passed!
-
-$ python -m pytest --cov=src --cov-branch --cov-report=term-missing
 ============================= test session starts =============================
-platform win32 -- Python 3.12.6, pytest-9.0.3, pluggy-1.6.0 -- C:\Python312\python.exe
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2\academic-ai-compute-tuqs
+rootdir: C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs
 configfile: pyproject.toml
 testpaths: tests
-plugins: anyio-4.13.0, langsmith-0.7.25, cov-7.1.0
+plugins: anyio-4.16.0, cov-7.1.0
 collecting ... collected 97 items
 
 tests/contract/test_openapi_contract.py::test_openapi_version PASSED     [  1%]
@@ -53,7 +53,7 @@ tests/unit/test_error_handling.py::test_unexpected_error_returns_structured_500 
 tests/unit/test_error_handling.py::test_read_paths_fail_closed_on_real_database_error[get-/api/v1/tokens/balance/sam-None] PASSED [ 41%]
 tests/unit/test_error_handling.py::test_read_paths_fail_closed_on_real_database_error[post-/api/v1/tokens/check-allowance-payload1] PASSED [ 42%]
 tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[bad id with spaces] PASSED [ 43%]
-tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 44%]
+tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[supplied1] PASSED [ 44%]
 tests/unit/test_error_handling.py::test_unsafe_correlation_id_is_replaced[evil;Injected=yes] PASSED [ 45%]
 tests/unit/test_error_handling.py::test_storage_error_subclass_still_maps_to_503 PASSED [ 46%]
 tests/unit/test_error_handling.py::test_error_handler_survives_a_failing_clock PASSED [ 47%]
@@ -109,6 +109,12 @@ tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_renders_amber_at_
 tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_renders_red_at_100_percent PASSED [ 98%]
 tests/unit/test_story_8_6_dashboard.py::test_student_dashboard_rejects_invalid_user_id PASSED [100%]
 
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.6-final-0 _______________
 
@@ -140,4 +146,44 @@ src\ports\fleet.py                            9      2      0      0    78%   10
 src\ports\repository.py                      13      0      0      0   100%
 -------------------------------------------------------------------------------------
 TOTAL                                       756     43     62     12    93%
-============================= 97 passed in 7.60s ==============================
+Required test coverage of 90% reached. Total coverage: 93.03%
+======================== 97 passed, 1 warning in 9.25s ========================
+
+added 6 packages, and audited 7 packages in 4s
+
+found 0 vulnerabilities
+[WebServer] INFO:     Started server process [9552]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] 2026-12-07 19:07:19,028 INFO [alembic.runtime.migration] Context impl SQLiteImpl.
+[WebServer] 2026-12-07 19:07:19,028 INFO [alembic.runtime.migration] Will assume non-transactional DDL.
+[WebServer] 2026-12-07 19:07:19,062 INFO [alembic.runtime.migration] Running upgrade  -> 0001, Initial TUQS schema: user_quotas and token_ledger (Stories 8.1-8.3).
+[WebServer] 2026-12-07 19:07:19,108 INFO [alembic.runtime.migration] Running upgrade 0001 -> 0002, Widen token counters to BIGINT (PRD FR-5, AD-3).
+[WebServer] 2026-12-07 19:07:19,156 INFO [src.main] database migrated to head
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+Running 3 tests using 1 worker
+
+[WebServer] 2026-12-07 19:07:24,409 INFO [src.application.use_cases] token_event_recorded user=sam_1796688444346 subject=E2E-TEST total=95000 used=95000 limit=100000
+[WebServer] 2026-12-07 19:07:24,420 WARNING [src.application.use_cases] quota_warning_crossed user=sam_1796688444346 threshold=80% remaining=5000
+[WebServer] 2026-12-07 19:07:24,859 INFO [src.application.use_cases] token_event_recorded user=sam_1796688444346 subject=E2E-TEST total=6000 used=101000 limit=100000
+[WebServer] 2026-12-07 19:07:24,859 WARNING [src.application.use_cases] quota_overrun user=sam_1796688444346 used=101000 limit=100000
+  ok 1 [chromium] › quota-breach-alert.spec.ts:42:3 › Story 8.6: Real-Time Usage Ledger & Quota Breach Alert Banner › Scenario: Quota meter turns red and displays breach banner at 100% consumption (7.3s)
+[WebServer] 2026-12-07 19:07:31,730 INFO [src.application.use_cases] token_event_recorded user=sam_1796688451714 subject=E2E-TEST total=50000 used=50000 limit=100000
+[WebServer] 2026-12-07 19:07:31,985 INFO [src.application.use_cases] token_event_recorded user=sam_1796688451714 subject=E2E-TEST total=32000 used=82000 limit=100000
+[WebServer] 2026-12-07 19:07:31,985 WARNING [src.application.use_cases] quota_warning_crossed user=sam_1796688451714 threshold=80% remaining=18000
+  ok 2 [chromium] › quota-breach-alert.spec.ts:90:3 › Story 8.6: Real-Time Usage Ledger & Quota Breach Alert Banner › Meter colour transitions: Green (< 80%) → Amber (>= 80%) (6.5s)
+  ok 3 [chromium] › quota-breach-alert.spec.ts:116:3 › Story 8.6: Real-Time Usage Ledger & Quota Breach Alert Banner › Fresh student shows 0 tokens used and green meter (416ms)
+
+  3 passed (23.2s)
+
+>>> Running: C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Scripts\python.exe -m ruff check . (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs)
+
+>>> Running: C:\Users\alexd\AppData\Local\Temp\claude\s\517390950687\scratchpad\venv2\Scripts\python.exe -m pytest --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=90 (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs)
+
+>>> Running: C:\Program Files\nodejs\npm.CMD ci (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs\tests\e2e)
+
+>>> Running: C:\Program Files\nodejs\npx.CMD playwright test --trace on (cwd=C:\Users\alexd\Downloads\ALEXIS_DELGADO_VALENTINA_GOMEZ_IMPL2_v2\academic-ai-compute-tuqs\tests\e2e)
+
+QUALITY GATE RESULT: PASS
+EXIT CODE: 0

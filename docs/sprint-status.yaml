@@ -13,7 +13,7 @@ updated_date: "2026-12-07"
 sign_off:
   architect_lead: "Alexis Delgado"
   test_lead: "Valentina Gómez"
-  verdict: "PASS - Stories 8.1-8.6 verified (97 Python tests, 3 Playwright E2E + trace.zip, Ruff clean, CI Quality Gate)"
+  verdict: "PASS - Stories 8.1-8.6 verified (97 Python tests, 3 Playwright E2E + trace.zip, Ruff clean with pinned rule set, k6 NFR gate 2/2 runs PASS, ATDD red-phase replay)"
 
 solu2_backlog_mapping:
   STORY-8.1: "Solu-2 Story 2.1 (Usage Settlement Ingress & Ledger Recording)"
@@ -86,12 +86,16 @@ stories:
       - { date: "2026-11-07", status: "in-progress", note: "ATDD scaffold + threading.Barrier race suite" }
       - { date: "2026-11-08", status: "ready-for-review", note: "Real independent file-backed SQLite connection races (D-12)" }
       - { date: "2026-12-07", status: "done", note: "Exposed in OpenAPI v1.2.0 and verified in quality gate" }
+      - { date: "2026-12-07", status: "done", note: "Red-phase replay added: stub 4 failed, naive RMW overdraft caught, production 5 passed (D-23)" }
     endpoints:
       - "POST /api/v1/quota/reserve"
     invariants_upheld:
       - "AD-19: Quota reservation and balance checking strictly atomic (zero overdrafts under concurrent requests)"
     test_files:
       - "tests/integration/test_story_8_4_atomic_reservation.py"
+    evidence:
+      - "docs/evidence/atdd-red-phase-8-4-replay.txt"
+      - "scripts/replay_atdd_red_phase.py"
 
   - id: "STORY-8.5"
     name: "Midnight Automatic Quota Reset Daemon with High-Throughput Batch Processing"
@@ -102,13 +106,16 @@ stories:
       - { date: "2026-11-07", status: "ready-for-dev" }
       - { date: "2026-11-07", status: "in-progress" }
       - { date: "2026-11-08", status: "ready-for-review", note: "Idempotent UTC period rollover + X-Admin-Token (D-13, D-14)" }
-      - { date: "2026-12-07", status: "done", note: "SQLite WAL enabled, k6 threshold aligned to Story 8.5 SLA, verified 420.7ms reset / 0 errors" }
+      - { date: "2026-12-07", status: "done", note: "SQLite WAL enabled; k6 read budget p95<1000ms restored, non-vacuous teardown; k6 v2.4.0 2/2 runs PASS (reset 42/168 ms, 0 errors) (D-22)" }
     endpoints:
       - "POST /api/v1/quota/cron/midnight-reset"
       - "POST /api/v1/quota/cron/seed-test-buckets"
     test_files:
       - "tests/unit/test_story_8_5_midnight_reset.py"
       - "tests/nfr/quota-batch-reset.js"
+    evidence:
+      - "docs/evidence/k6-run-impl2-final-run1.txt"
+      - "docs/evidence/k6-run-impl2-final-run2.txt"
 
   - id: "STORY-8.6"
     name: "Real-Time Usage Ledger & Quota Breach Alert Banner E2E"
@@ -139,7 +146,9 @@ quality_summary:
   skipped_python_tests: 0
   line_and_branch_coverage_src: "93%"
   domain_combined_coverage: "98%"
-  lint: "ruff check . -> All checks passed"
+  lint: "ruff check . -> All checks passed (rule set E4,E7,E9,F pinned in pyproject.toml; ruff>=0.3.0,<0.12)"
   playwright_e2e: "3 passed (Chromium, POM, zero waitForTimeout, trace saved to docs/evidence/playwright-pass-trace.zip)"
-  nfr_rollover: "PASS: 2,000 prior-period buckets rolled over in 420.7 ms (< 2,000 ms) with 0 errors across 3,487 concurrent reads"
+  nfr_rollover: "PASS (k6 v2.4.0, 2 runs): 2,000 buckets rolled over in 42 ms / 168 ms (< 2,000 ms), 0 errors over 4,042 / 4,468 reads, read p95 133.44 / 159.83 ms (< 1,000 ms)"
+  atdd_red_phase: "Replay: stub 4 failed -> naive read-modify-write 1 failed ([200, 200] != [200, 429]) -> production 5 passed"
+  nfr_mapping: "NFR-1..NFR-15 mapped in traceability-matrix.md section 5 (PASS / PARTIAL / DEFERRED)"
   release_gate: "PASS"
